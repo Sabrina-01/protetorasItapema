@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Novo voluntário{% endblock %}
+
+{% block conteudo %}
+<h1>Cadastrar voluntário</h1>
+<form method="post" class="formulario">
+    <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" name="nome" value="{{ dados.nome or '' }}" required maxlength="100">
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" value="{{ dados.email or '' }}" required maxlength="120">
+
+    <label for="senha">Senha inicial (mínimo 8 caracteres)</label>
+    <input type="password" id="senha" name="senha" required minlength="8" autocomplete="new-password">
+    <p class="dica">Passe a senha para a pessoa e peça que ela troque em "Minha senha".</p>
+
+    <label for="perfil">Perfil</label>
+    <select id="perfil" name="perfil">
+        <option value="voluntario" {% if dados.perfil != 'coordenacao' %}selected{% endif %}>Voluntário</option>
+        <option value="coordenacao" {% if dados.perfil == 'coordenacao' %}selected{% endif %}>Coordenação</option>
+    </select>
+
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

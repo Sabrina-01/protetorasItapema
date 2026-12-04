@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Atendimento{% endblock %}
+{% block conteudo %}
+<h1>{{ atendimento.nome_do_tipo() }}</h1>
+<div class="cartao">
+    <p><strong>Data:</strong> {{ atendimento.data.strftime('%d/%m/%Y') }}</p>
+    <p><strong>Local:</strong> {{ atendimento.local }}</p>
+    <p><strong>Animal ou família:</strong> {{ atendimento.animal_ou_familia or 'não informado' }}</p>
+    <p><strong>Observação:</strong> {{ atendimento.observacao or 'nenhuma' }}</p>
+    <p><strong>Registrado por:</strong> {{ atendimento.voluntario.nome }}</p>
+    <p class="dica">Registro feito em {{ atendimento.data_do_registro.strftime('%d/%m/%Y às %H:%M') }}</p>
+</div>
+{% for evidencia in atendimento.evidencias %}
+<figure class="foto">
+    <img src="{{ url_for('atendimentos.foto', nome=evidencia.arquivo) }}" alt="Foto do atendimento">
+    {% if evidencia.legenda %}<figcaption>{{ evidencia.legenda }}</figcaption>{% endif %}
+</figure>
+{% endfor %}
+{% if current_user.e_coordenacao() %}
+<a class="botao" href="{{ url_for('atendimentos.editar', id=atendimento.id) }}">Corrigir atendimento</a>
+{% endif %}
+<a class="botao" href="{{ url_for('atendimentos.novo') }}">Registrar outro atendimento</a>
+<a class="botao botao-secundario" href="{{ url_for('consultas.historico') }}">Ver histórico</a>
+{% endblock %}

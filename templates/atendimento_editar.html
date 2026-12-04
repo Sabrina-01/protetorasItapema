@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Corrigir atendimento{% endblock %}
+{% block conteudo %}
+<h1>Corrigir atendimento #{{ atendimento.id }}</h1>
+<p class="dica">A autoria original e o histórico do registro serão preservados. Nenhum atendimento será excluído.</p>
+<form method="post" class="formulario" enctype="multipart/form-data">
+    <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+    <label for="data">Data do atendimento *</label>
+    <input type="date" id="data" name="data" value="{{ dados.data }}" max="{{ hoje }}" required>
+    <label for="tipo_de_acao">Tipo de ação *</label>
+    <select id="tipo_de_acao" name="tipo_de_acao" required>
+        <option value="">Escolha...</option>
+        {% for codigo, nome in tipos.items() %}
+        <option value="{{ codigo }}" {% if dados.tipo_de_acao == codigo %}selected{% endif %}>{{ nome }}</option>
+        {% endfor %}
+    </select>
+    <label for="local">Local *</label>
+    <input type="text" id="local" name="local" value="{{ dados.local }}" maxlength="120" required>
+    <label for="animal_ou_familia">Animal ou família atendida</label>
+    <input type="text" id="animal_ou_familia" name="animal_ou_familia" value="{{ dados.animal_ou_familia }}" maxlength="120">
+    <label for="observacao">Observação</label>
+    <textarea id="observacao" name="observacao" rows="4" maxlength="2000">{{ dados.observacao }}</textarea>
+
+    <hr>
+    <h2>Fotos do atendimento</h2>
+    {% if atendimento.evidencias %}
+        <p class="dica">Fotos atuais. Marque as que deseja remover ou envie uma nova foto para substituir todas as atuais.</p>
+        {% for evidencia in atendimento.evidencias %}
+        <div class="cartao">
+            <img src="{{ url_for('atendimentos.foto', nome=evidencia.arquivo) }}" alt="Foto atual do atendimento" style="max-width: 220px; height: auto;">
+            {% if evidencia.legenda %}<p>{{ evidencia.legenda }}</p>{% endif %}
+            <label><input type="checkbox" name="remover_evidencias" value="{{ evidencia.id }}"> Remover esta foto</label>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="dica">Este atendimento ainda não tem foto.</p>
+    {% endif %}
+    <label for="foto">Adicionar ou substituir foto (opcional, JPG ou PNG, até 5 MB)</label>
+    <input type="file" id="foto" name="foto" accept="image/jpeg,image/png">
+    <label for="legenda">Legenda da nova foto</label>
+    <input type="text" id="legenda" name="legenda" maxlength="200">
+    <button type="submit">Salvar correções</button>
+</form>
+<a class="botao botao-secundario" href="{{ url_for('atendimentos.ver', id=atendimento.id) }}">Cancelar</a>
+{% endblock %}

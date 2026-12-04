@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Relatórios{% endblock %}
+
+{% block conteudo %}
+<h1>Relatório de atividades</h1>
+
+<form method="get" action="{{ url_for('relatorios.previa') }}" class="formulario filtros">
+    <div class="lado-a-lado">
+        <div>
+            <label for="inicio">De</label>
+            <input type="date" id="inicio" name="inicio" value="{{ inicio_sugerido }}" required>
+        </div>
+        <div>
+            <label for="fim">Até</label>
+            <input type="date" id="fim" name="fim" value="{{ fim_sugerido }}" required>
+        </div>
+    </div>
+    <button type="submit">Ver prévia do relatório</button>
+</form>
+
+<h2>Relatórios já emitidos</h2>
+{% if emitidos|length == 0 %}
+<p class="aviso">Nenhum relatório emitido ainda.</p>
+{% endif %}
+
+{% for r in emitidos %}
+<div class="cartao">
+    <p class="cartao-titulo">{{ r.periodo_inicio.strftime('%d/%m/%Y') }} a {{ r.periodo_fim.strftime('%d/%m/%Y') }}</p>
+    <p class="dica">Emitido em {{ r.data_emissao.strftime('%d/%m/%Y às %H:%M') }} por {{ r.voluntario.nome }}</p>
+    {% for grupo in totais_atuais[r.id].grupos %}
+    <p>{{ grupo.nome }}: {{ grupo.atendimentos|length }}</p>
+    {% endfor %}
+    <p><strong>Total atual: {{ totais_atuais[r.id].total }}</strong></p>
+    {% if totais_atuais[r.id].total != r.total_de_atendimentos %}<p class="dica">Os totais foram atualizados após correções/sinalizações de cadastro.</p>{% endif %}
+
+    {% if publica_ligada %}
+    <p>{% if r.publico %}<strong class="destaque">Público</strong>{% else %}Só para a associação{% endif %}</p>
+    <form method="post" action="{{ url_for('relatorios.mudar_publico', id=r.id) }}">
+        <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+        <button type="submit" class="botao-secundario">{% if r.publico %}Retirar da consulta pública{% else %}Liberar para consulta pública{% endif %}</button>
+    </form>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

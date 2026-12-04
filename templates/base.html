@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Registro de Atendimentos{% endblock %} - Protetoras em Ação</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <header class="topo">
+        <div class="marca">Protetoras em Ação</div>
+        <div class="subtitulo">Registro de atendimentos</div>
+        {% if current_user.is_authenticated %}
+        <nav class="menu">
+            <a href="{{ url_for('inicio') }}">Início</a>
+            <a href="{{ url_for('atendimentos.novo') }}">Registrar</a>
+            <a href="{{ url_for('consultas.historico') }}">Histórico</a>
+            {% if current_user.e_coordenacao() %}
+            <a href="{{ url_for('relatorios.inicio') }}">Relatórios</a>
+            <a href="{{ url_for('voluntarios.listar') }}">Voluntários</a>
+            {% endif %}
+            <a href="{{ url_for('autenticacao.trocar_senha') }}">Minha senha</a>
+            <a href="{{ url_for('autenticacao.sair') }}">Sair</a>
+        </nav>
+        <div class="usuario">{{ current_user.nome }}{% if current_user.e_coordenacao() %} (coordenação){% endif %}</div>
+        {% endif %}
+    </header>
+
+    <main class="conteudo">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+            <p class="aviso aviso-{{ categoria }}">{{ mensagem }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>

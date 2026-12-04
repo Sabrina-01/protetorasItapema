@@ -1,0 +1,5 @@
+# Só para rodar os testes. Em produção basta o requirements.txt.
+-r requirements.txt
+pytest==9.2.0
+# Para os testes abrirem o PDF e lerem o texto
+pypdf==7.1.0

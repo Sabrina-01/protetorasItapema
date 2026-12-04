@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Prévia do relatório{% endblock %}
+
+{% block conteudo %}
+<h1>Prévia do relatório</h1>
+<p><strong>Período:</strong> {{ dados.inicio.strftime('%d/%m/%Y') }} a {{ dados.fim.strftime('%d/%m/%Y') }}</p>
+
+{% if dados.total == 0 %}
+<p class="aviso aviso-erro">Nenhum atendimento registrado nesse período. O relatório não pode ser gerado.</p>
+<a class="botao botao-secundario" href="{{ url_for('relatorios.inicio') }}">Escolher outro período</a>
+{% else %}
+
+<h2>Totais por tipo de ação</h2>
+<div class="cartao">
+    {% for grupo in dados.grupos %}
+    <p>{{ grupo.nome }}: {{ grupo.atendimentos|length }}</p>
+    {% endfor %}
+    <p><strong>Total: {{ dados.total }}</strong></p>
+</div>
+
+<form method="post" action="{{ url_for('relatorios.emitir') }}">
+    <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+    <input type="hidden" name="inicio" value="{{ dados.inicio.isoformat() }}">
+    <input type="hidden" name="fim" value="{{ dados.fim.isoformat() }}">
+    <button type="submit">Confirmar e gerar PDF</button>
+    <a class="botao botao-secundario" href="{{ url_for('relatorios.inicio') }}">Cancelar</a>
+</form>
+
+<h2>Atendimentos do período</h2>
+{% for grupo in dados.grupos %}
+<h3>{{ grupo.nome }} ({{ grupo.atendimentos|length }})</h3>
+{% if grupo.atendimentos|length == 0 %}
+<p class="dica">Nenhum atendimento deste tipo no período.</p>
+{% endif %}
+{% for a in grupo.atendimentos %}
+<p class="linha-relatorio">{{ a.data.strftime('%d/%m/%Y') }} &middot; {{ a.local }} &middot; {{ a.animal_ou_familia or '-' }}</p>
+{% endfor %}
+{% endfor %}
+
+{% endif %}
+{% endblock %}

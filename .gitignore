@@ -1,0 +1,31 @@
+# Python e ambientes virtuais
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Ferramentas e configurações locais
+.idea/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Dados locais e de produção (não publicar)
+instance/
+*.db
+*.db-wal
+*.db-shm
+uploads/*
+!uploads/.gitkeep
+backups/
+
+# Segredos e variáveis locais
+.env
+.env.*
+!.env.example
+settings.local.json
+
+# Documentos e evidências locais
+documentos/

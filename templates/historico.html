@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico{% endblock %}
+
+{% block conteudo %}
+<h1>Histórico de atendimentos</h1>
+
+<form method="get" class="formulario filtros">
+    <div class="lado-a-lado">
+        <div>
+            <label for="inicio">De</label>
+            <input type="date" id="inicio" name="inicio" value="{{ filtros.inicio }}">
+        </div>
+        <div>
+            <label for="fim">Até</label>
+            <input type="date" id="fim" name="fim" value="{{ filtros.fim }}">
+        </div>
+    </div>
+
+    <label for="tipo">Tipo de ação</label>
+    <select id="tipo" name="tipo">
+        <option value="">Todos</option>
+        {% for codigo, nome in tipos.items() %}
+        <option value="{{ codigo }}" {% if filtros.tipo == codigo %}selected{% endif %}>{{ nome }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="local">Local (pode ser só um pedaço do nome)</label>
+    <input type="text" id="local" name="local" value="{{ filtros.local }}" maxlength="120">
+
+    <button type="submit">Filtrar</button>
+    <a class="botao botao-secundario" href="{{ url_for('consultas.historico') }}">Limpar filtros</a>
+</form>
+
+{% for erro in erros %}
+<p class="aviso aviso-erro">{{ erro }}</p>
+{% endfor %}
+
+{% if not existe_algum %}
+<p class="aviso">Ainda não há atendimentos registrados.</p>
+{% elif total == 0 %}
+<p class="aviso">Nenhum atendimento encontrado com esses filtros.
+    <a href="{{ url_for('consultas.historico') }}">Limpar filtros</a></p>
+{% else %}
+<p class="dica">
+    {% if total == 1 %}1 atendimento encontrado.{% else %}{{ total }} atendimentos encontrados.{% endif %}
+    {% if not usou_filtro %}Mostrando todos.{% endif %}
+</p>
+{% endif %}
+
+{% if total > limite %}
+<p class="aviso">Mostrando só os {{ limite }} mais recentes. Use os filtros para encontrar os mais antigos.</p>
+{% endif %}
+
+{% for a in atendimentos %}
+<div class="cartao">
+    <p class="cartao-titulo">{{ a.data.strftime('%d/%m/%Y') }} &middot; {{ a.nome_do_tipo() }}</p>
+    <p><strong>Local:</strong> {{ a.local }}</p>
+    <p><strong>Animal ou família:</strong> {{ a.animal_ou_familia or 'não informado' }}</p>
+    <p><strong>Responsável:</strong> {{ a.voluntario.nome }}</p>
+    <p><a href="{{ url_for('atendimentos.ver', id=a.id) }}">Ver detalhes</a></p>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+<h1>Olá, {{ current_user.nome }}</h1>
+<p>O que você quer fazer?</p>
+
+<div class="atalhos">
+    <a class="atalho" href="{{ url_for('atendimentos.novo') }}">Registrar atendimento</a>
+    <a class="atalho" href="{{ url_for('consultas.historico') }}">Consultar histórico</a>
+    {% if current_user.e_coordenacao() %}
+    <a class="atalho" href="{{ url_for('relatorios.inicio') }}">Gerar relatório de atividades</a>
+    <a class="atalho" href="{{ url_for('voluntarios.listar') }}">Gerenciar voluntários</a>
+    {% endif %}
+</div>
+{% endblock %}

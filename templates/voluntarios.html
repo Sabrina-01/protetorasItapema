@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Voluntários{% endblock %}
+
+{% block conteudo %}
+<h1>Voluntários</h1>
+<a class="botao" href="{{ url_for('voluntarios.novo') }}">Cadastrar voluntário</a>
+
+{% for v in voluntarios %}
+<div class="cartao">
+    <p class="cartao-titulo">{{ v.nome }}</p>
+    <p>{{ v.email }}</p>
+    <p>
+        {% if v.e_coordenacao() %}Coordenação{% else %}Voluntário{% endif %}
+        &middot;
+        {% if v.ativo %}Ativo{% else %}Inativo{% endif %}
+        {% if v.bloqueado %}&middot; <strong class="destaque">Bloqueado</strong>{% endif %}
+    </p>
+
+    <div class="acoes">
+        {% if v.bloqueado %}
+        <form method="post" action="{{ url_for('voluntarios.desbloquear', id=v.id) }}">
+            <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+            <button type="submit">Desbloquear</button>
+        </form>
+        {% endif %}
+
+        {% if v.id != current_user.id %}
+        <form method="post" action="{{ url_for('voluntarios.ativar_ou_inativar', id=v.id) }}">
+            <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+            <button type="submit" class="botao-secundario">{% if v.ativo %}Inativar{% else %}Reativar{% endif %}</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <form method="post" action="{{ url_for('voluntarios.redefinir_senha', id=v.id) }}" class="formulario formulario-curto">
+        <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+        <label for="senha-{{ v.id }}">Definir nova senha</label>
+        <input type="password" id="senha-{{ v.id }}" name="nova_senha" minlength="8" required autocomplete="new-password">
+        <button type="submit" class="botao-secundario">Salvar senha</button>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}

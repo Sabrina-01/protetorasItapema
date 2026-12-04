@@ -1,0 +1,224 @@
+/* Cores da identidade visual da M1 e da M2 */
+:root {
+    --carmim: #A32330;
+    --texto: #111214;
+    --secundario: #70737A;
+    --bloco: #F1F1EF;
+    --linha: #D2D3D6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* O Safari (WebKit) não passa a fonte da página para botões e campos */
+button,
+input,
+select,
+textarea,
+::file-selector-button {
+    font-family: inherit;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: var(--texto);
+    background: #FFFFFF;
+}
+
+/* Celular primeiro: tudo em uma coluna */
+.topo {
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--texto);
+}
+
+.marca {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.subtitulo {
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+.menu {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.menu a {
+    color: var(--texto);
+}
+
+.conteudo {
+    padding: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 24px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.linha-relatorio {
+    margin: 4px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--linha);
+}
+
+.formulario label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    font-size: 16px;
+    border: 1px solid var(--linha);
+    font-family: inherit;
+}
+
+button,
+.botao {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background: var(--texto);
+    color: #FFFFFF;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.aviso {
+    padding: 10px;
+    background: var(--bloco);
+    border-left: 4px solid var(--secundario);
+}
+
+.aviso-erro {
+    border-left-color: var(--carmim);
+    color: var(--carmim);
+}
+
+.aviso-sucesso {
+    border-left-color: var(--texto);
+}
+
+.dica {
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+.usuario {
+    margin-top: 4px;
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+.botao-secundario {
+    background: #FFFFFF;
+    color: var(--texto);
+    border: 1px solid var(--texto);
+}
+
+/* Cartões no lugar de tabelas, para caber em 360 px (RNF02) */
+.cartao {
+    margin-top: 16px;
+    padding: 12px;
+    background: var(--bloco);
+    border-top: 1px solid var(--linha);
+}
+
+.cartao p {
+    margin: 4px 0;
+}
+
+.cartao-titulo {
+    font-weight: bold;
+}
+
+.destaque {
+    color: var(--carmim);
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.formulario-curto input {
+    background: #FFFFFF;
+}
+
+.foto {
+    margin: 16px 0 0 0;
+}
+
+/* A foto nunca passa da largura da tela */
+.foto img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.foto figcaption {
+    color: var(--secundario);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Duas datas na mesma linha; se não couber, uma vai para baixo da outra */
+.lado-a-lado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lado-a-lado > div {
+    flex: 1 1 140px;
+}
+
+.filtros {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--linha);
+    margin-bottom: 16px;
+}
+
+.atalhos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.atalho {
+    display: block;
+    padding: 16px;
+    background: var(--bloco);
+    color: var(--texto);
+    font-weight: bold;
+    text-decoration: none;
+    border-left: 4px solid var(--carmim);
+}

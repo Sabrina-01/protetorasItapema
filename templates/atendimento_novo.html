@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar atendimento{% endblock %}
+
+{% block conteudo %}
+<h1>Registrar atendimento</h1>
+<p class="dica">Campos com * são obrigatórios.</p>
+
+<form method="post" class="formulario" enctype="multipart/form-data">
+    <input type="hidden" name="token_csrf" value="{{ token_csrf() }}">
+
+    <label for="data">Data do atendimento *</label>
+    <input type="date" id="data" name="data" value="{{ dados.data or '' }}" max="{{ hoje }}" required>
+
+    <label for="tipo_de_acao">Tipo de ação *</label>
+    <select id="tipo_de_acao" name="tipo_de_acao" required>
+        <option value="">Escolha...</option>
+        {% for codigo, nome in tipos.items() %}
+        <option value="{{ codigo }}" {% if dados.tipo_de_acao == codigo %}selected{% endif %}>{{ nome }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="local">Local *</label>
+    <input type="text" id="local" name="local" value="{{ dados.local or '' }}" required maxlength="120" placeholder="Ex.: bairro ou comunidade">
+
+    <label for="animal_ou_familia">Animal ou família atendida</label>
+    <input type="text" id="animal_ou_familia" name="animal_ou_familia" value="{{ dados.animal_ou_familia or '' }}" maxlength="120" placeholder="Ex.: cadela preta, porte médio">
+    <p class="dica">Não escreva CPF, telefone ou endereço da família.</p>
+
+    <label for="observacao">Observação</label>
+    <textarea id="observacao" name="observacao" rows="4" maxlength="2000">{{ dados.observacao or '' }}</textarea>
+
+    <label for="foto">Foto (opcional, JPG ou PNG, até 5 MB)</label>
+    <input type="file" id="foto" name="foto" accept="image/jpeg,image/png">
+
+    <label for="legenda">Legenda da foto</label>
+    <input type="text" id="legenda" name="legenda" value="{{ dados.legenda or '' }}" maxlength="200">
+
+    <button type="submit">Salvar atendimento</button>
+</form>
+<p class="dica">Depois de salvo, o registro não pode ser apagado. A coordenação pode corrigir os dados e as fotos quando necessário.</p>
+{% endblock %}

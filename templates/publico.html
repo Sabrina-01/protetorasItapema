@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Relatórios públicos{% endblock %}
+
+{% block conteudo %}
+<h1>Relatórios de atividades</h1>
+<p>Totais de atendimentos realizados pela Associação Protetoras em Ação, liberados pela coordenação.</p>
+
+{% if relatorios|length == 0 %}
+<p class="aviso">Nenhum relatório foi liberado para consulta ainda.</p>
+{% endif %}
+
+{% for r in relatorios %}
+<div class="cartao">
+    <p class="cartao-titulo">{{ r.periodo_inicio.strftime('%d/%m/%Y') }} a {{ r.periodo_fim.strftime('%d/%m/%Y') }}</p>
+    {% for grupo in totais_atuais[r.id].grupos %}
+    <p>{{ grupo.nome }}: {{ grupo.atendimentos|length }}</p>
+    {% endfor %}
+    <p><strong>Total: {{ totais_atuais[r.id].total }}</strong></p>
+</div>
+{% endfor %}
+{% endblock %}
